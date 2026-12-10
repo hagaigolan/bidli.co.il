@@ -66,7 +66,7 @@ function useCountdown(endsAt) {
   return left;
 }
 
-function TimerBlock({ endsAt, antiSnipeExtended }) {
+function TimerBlock({ endsAt, antiSnipeExtended, hasBids }) {
   const left = useCountdown(endsAt);
   // אולם חי — טיק-טוק בדקה האחרונה, פטיש מכירה בסיום
   const prevTotalRef = useRef(left ? left.total : null);
@@ -89,7 +89,8 @@ function TimerBlock({ endsAt, antiSnipeExtended }) {
       <div className="rounded-2xl border border-gray-100 p-5 text-center" style={{ background: "#f9fafb" }}>
         <Award className="h-8 w-8 mx-auto mb-2 text-gray-400" />
         <p className="font-bold text-gray-700 text-lg">המכרז הסתיים</p>
-        <p className="text-sm text-gray-400 mt-1">ההצעה הגבוהה ביותר אושרה</p>
+        {/* "ההצעה הגבוהה ביותר אושרה" רק כשיש הצעה זוכה בפועל — מכרז שהסתיים בלי הצעות לא מאשר הצעה */}
+        {hasBids && <p className="text-sm text-gray-400 mt-1">ההצעה הגבוהה ביותר אושרה</p>}
       </div>
     );
   }
@@ -1017,7 +1018,7 @@ export default function AuctionDetail() {
             {isActive && <BuyerLiveBlock bidCount={product.bid_count} lastBidTime={lastBidTime} />}
 
             {/* ── 1. TIMER ── */}
-            {!cancelled && <TimerBlock endsAt={product.ends_at} antiSnipeExtended={antiSnipeExtended} />}
+            {!cancelled && <TimerBlock endsAt={product.ends_at} antiSnipeExtended={antiSnipeExtended} hasBids={!!(product.highest_bidder || Number(product.bid_count) > 0)} />}
 
             {/* Price */}
             <div className="p-4 rounded-2xl transition-all duration-500"
@@ -1042,7 +1043,8 @@ export default function AuctionDetail() {
                 <p className="text-xs text-gray-400">מחיר התחלתי: ₪{(product.starting_price || 0).toLocaleString()}</p>
                 <PriceDropBadge product={product} />
               </div>
-              {product.buy_now_price && (
+              {/* שורת "קנה עכשיו" רק במכרז פעיל — במכרז שהסתיים אין מה לקנות */}
+              {isActive && product.buy_now_price && (
                 <p className="text-xs font-semibold mt-1" style={{ color: "#00a35c" }}>
                   ⚡ קנה עכשיו ללא מכרז ב-₪{product.buy_now_price.toLocaleString()}
                 </p>

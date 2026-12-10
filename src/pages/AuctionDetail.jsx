@@ -38,6 +38,7 @@ import AuthenticityBlock from "@/components/AuthenticityBlock";
 import ItemAlertButton from "@/components/ItemAlertButton";
 import { setPageMeta, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { getProductFaqs } from "@/lib/productFaq";
+import { getGoogleProductCategory } from "@/lib/googleProductCategory";
 import { recordRecentlyViewed } from "@/lib/recentlyViewed";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import GuidesLinksBlock from "@/components/seo/GuidesLinksBlock";
@@ -335,6 +336,8 @@ export default function AuctionDetail() {
       "לא תקין": "DamagedCondition",
     };
     const conditionSchema = conditionMap[product.condition] ? `https://schema.org/${conditionMap[product.condition]}` : undefined;
+    // קטגוריית גוגל באנגלית (טקסונומיית מוצרים) — קטגוריה ללא התאמה מושמטת מהנתונים המובנים
+    const googleCategory = getGoogleProductCategory(product.category, product.subcategory);
     const additionalProperty = Object.entries(product.attributes || {})
       .filter(([, v]) => v && String(v).trim())
       .slice(0, 12)
@@ -378,7 +381,7 @@ export default function AuctionDetail() {
           sku: product.id,
           description: cleanDesc || product.title,
           image: images.length ? images : [DEFAULT_OG_IMAGE],
-          category: product.category,
+          category: googleCategory,
           itemCondition: conditionSchema,
           additionalProperty: additionalProperty.length ? additionalProperty : undefined,
           offers: {
@@ -387,7 +390,16 @@ export default function AuctionDetail() {
             price,
             availability: isActive ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
             url: canonicalUrl,
+            validFrom: product.created_date || undefined,
             priceValidUntil: product.ends_at,
+            hasMerchantReturnPolicy: {
+              "@type": "MerchantReturnPolicy",
+              returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+            },
+            shippingDetails: {
+              "@type": "OfferShippingDetails",
+              shippingDestination: { "@type": "DefinedRegion", addressCountry: "IL" },
+            },
             seller: { "@type": "Organization", name: "בידלי", url: "https://bidli.co.il" },
           },
         },

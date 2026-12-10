@@ -54,6 +54,10 @@ const WhatIsBidli = lazy(() => import('./pages/WhatIsBidli'));
 const HowMuchIsItWorth = lazy(() => import('./pages/HowMuchIsItWorth'));
 const BidliVsYad2Ebay = lazy(() => import('./pages/BidliVsYad2Ebay'));
 const Auction24Hours = lazy(() => import('./pages/Auction24Hours'));
+const ValuationPiano = lazy(() => import('./pages/ValuationPiano'));
+const ValuationJewelry = lazy(() => import('./pages/ValuationJewelry'));
+const ValuationAntiques = lazy(() => import('./pages/ValuationAntiques'));
+const ValuationCoins = lazy(() => import('./pages/ValuationCoins'));
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -133,6 +137,10 @@ const AuthenticatedApp = () => {
           <Route path="/admin/seo-agent" element={<SeoAgent />} />
           <Route path="/experts" element={<Experts />} />
           <Route path="/valuation" element={<Valuation />} />
+          <Route path="/valuation-piano" element={<ValuationPiano />} />
+          <Route path="/valuation-jewelry" element={<ValuationJewelry />} />
+          <Route path="/valuation-antiques" element={<ValuationAntiques />} />
+          <Route path="/valuation-coins" element={<ValuationCoins />} />
           <Route path="/auctions-map" element={<AuctionsMap />} />
           <Route path="/barter" element={<Barter />} />
           <Route path="/barter/:id" element={<BarterDetail />} />

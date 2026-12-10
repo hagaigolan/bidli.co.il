@@ -3,13 +3,21 @@ import { Link } from "react-router-dom";
 import { estimateItemValue } from "@/functions/estimateItemValue";
 import { setPageMeta } from "@/lib/seo";
 import { CATEGORIES } from "@/lib/productMeta";
-import { Calculator, Sparkles, CheckCircle, GraduationCap, Upload } from "lucide-react";
+import { Calculator, Sparkles, CheckCircle, GraduationCap, Upload, ArrowLeft } from "lucide-react";
 
 const CONFIDENCE_LABELS = {
   high: { label: "ביטחון גבוה", color: "#00a35c" },
   medium: { label: "ביטחון בינוני", color: "#f59e0b" },
   low: { label: "ביטחון נמוך — פריט נדיר או עמום", color: "#e5893d" },
 };
+
+// מדריכי הערכה מפורטים לפי סוג פריט
+const VALUATION_GUIDES = [
+  { label: "הערכת שווי פסנתר", to: "/valuation-piano", desc: "כנף, עומד ודיגיטלי — מה קובע שווי ומה בודקים לפני מכירה." },
+  { label: "הערכת שווי תכשיטים", to: "/valuation-jewelry", desc: "זהב, יהלומים, אבני חן ושעונים — מה בודק השמאי." },
+  { label: "הערכת שווי עתיקות", to: "/valuation-antiques", desc: "רהיטים, חפצי אמנות וכלי כסף — תקופות וסגנונות." },
+  { label: "הערכת שווי מטבעות", to: "/valuation-coins", desc: "מטבעות ישראליים וזרים — נדירות ומצב שימור." },
+];
 
 export default function Valuation() {
   const [item, setItem] = useState("");
@@ -156,6 +164,23 @@ export default function Valuation() {
             </p>
           </div>
         )}
+
+        {/* מדריכי הערכה — עמודי עומק לפי סוג פריט */}
+        <section className="pt-2">
+          <h2 className="text-lg font-black text-gray-900 mb-3">מדריכי הערכה</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {VALUATION_GUIDES.map(g => (
+              <Link key={g.to} to={g.to}
+                className="group rounded-2xl border border-gray-100 p-4 transition-all hover:-translate-y-0.5 hover:border-[#e5893d55] hover:shadow-sm">
+                <p className="mb-1 flex items-center justify-between gap-2 text-sm font-bold text-gray-900 group-hover:text-[#c9722c]">
+                  {g.label}
+                  <ArrowLeft className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
+                </p>
+                <p className="text-xs leading-6 text-gray-500">{g.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

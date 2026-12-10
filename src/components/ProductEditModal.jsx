@@ -30,8 +30,15 @@ export default function ProductEditModal({ product, onClose, onSaved }) {
   const inputCls = "w-full px-4 py-2.5 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#e5893d88] focus:ring-2 focus:ring-[#e5893d22] transition-all text-right";
 
   const save = async () => {
+    // המחירים מפוענחים פעם אחת בלבד, בדיוק כפי שהוזנו — בלי עיגול ובלי קיזוז
+    const parsePrice = (v) => {
+      const n = parseFloat(String(v ?? "").replace(/,/g, "").trim());
+      return Number.isFinite(n) ? n : null;
+    };
+    const startingPrice = parsePrice(form.starting_price);
+    const buyNowPrice = parsePrice(form.buy_now_price);
     if (!form.title.trim()) { setError("יש למלא כותרת"); return; }
-    if (noBids && (!form.starting_price || parseFloat(form.starting_price) < 1)) {
+    if (noBids && (startingPrice === null || startingPrice < 1)) {
       setError("יש להזין מחיר התחלתי תקין"); return;
     }
     setBusy(true); setError("");
@@ -50,7 +57,7 @@ export default function ProductEditModal({ product, onClose, onSaved }) {
         expert_appraisal: form.expert_appraisal.trim(),
       };
       if (noBids) {
-        const price = parseFloat(form.starting_price);
+        const price = startingPrice;
         const prev = Number(product.starting_price) || 0;
         data.starting_price = price;
         data.current_price = price;
@@ -63,7 +70,7 @@ export default function ProductEditModal({ product, onClose, onSaved }) {
           data.price_dropped_at = null;
         }
       }
-      data.buy_now_price = form.buy_now_price ? parseFloat(form.buy_now_price) : null;
+      data.buy_now_price = buyNowPrice;
       await base44.entities.Product.update(product.id, data);
       onSaved();
     } catch { setError("שמירת השינויים נכשלה, נסה שנית"); }
@@ -129,7 +136,7 @@ export default function ProductEditModal({ product, onClose, onSaved }) {
             <label htmlFor="edit-buy-now" className="block text-xs text-gray-500 mb-1">
               מחיר יעד ל"קנה עכשיו" (₪) <span className="text-gray-400">— אופציונלי</span>
             </label>
-            <input id="edit-buy-now" type="number" min="1" value={form.buy_now_price}
+            <input id="edit-buy-now" type="text" inputMode="decimal" value={form.buy_now_price}
               onChange={e => set("buy_now_price", e.target.value)}
               className={inputCls} placeholder="לדוגמה: 1500" dir="ltr" />
             <p className="text-xs text-gray-400 mt-1">רוכש שילחץ "קנה עכשיו" יזכה במוצר במחיר זה והמכרז יסתיים מיד</p>
@@ -139,7 +146,7 @@ export default function ProductEditModal({ product, onClose, onSaved }) {
             <label htmlFor="edit-price" className="block text-xs text-gray-500 mb-1">
               מחיר התחלתי (₪) {noBids ? "*" : ""}
             </label>
-            <input id="edit-price" type="number" min="1" value={form.starting_price}
+            <input id="edit-price" type="text" inputMode="decimal" value={form.starting_price}
               onChange={e => set("starting_price", e.target.value)}
               disabled={!noBids}
               className={inputCls + (noBids ? "" : " bg-gray-50 text-gray-400 cursor-not-allowed")} dir="ltr" />

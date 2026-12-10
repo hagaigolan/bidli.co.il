@@ -149,14 +149,28 @@ export default function UploadProduct() {
   useEffect(() => {
     base44.auth.me().then(me => {
       if (!me) return;
+      // טלפון החשבון המחובר — משמש גם לטלפון ליצירת קשר וגם לטלפון לקבלת ההעברה (ביט/מזומן)
+      const accountPhone = (me.phone || "").trim() || (localStorage.getItem("profile_phone") || "").trim();
       setForm(f => ({
         ...f,
         seller_name: f.seller_name || localStorage.getItem("bidder_name") || me.full_name || "",
         seller_email: f.seller_email || me.email || "",
-        seller_phone: f.seller_phone || me.phone || localStorage.getItem("profile_phone") || "",
+        seller_phone: f.seller_phone || accountPhone,
+        seller_payme_phone: f.seller_payme_phone || accountPhone,
       }));
     }).catch(() => {});
   }, []);
+
+  // טלפון החשבון המחובר — משלים שדות טלפון שנשארו ריקים ברגע שהמשתמש נטען (למשל טיוטה שנשמרה ריקה)
+  useEffect(() => {
+    const accountPhone = (user?.phone || "").trim();
+    if (!accountPhone) return;
+    setForm(f => ({
+      ...f,
+      seller_phone: f.seller_phone || accountPhone,
+      seller_payme_phone: f.seller_payme_phone || accountPhone,
+    }));
+  }, [user?.phone]);
 
   if (!authChecked) {
     return (
@@ -212,14 +226,21 @@ export default function UploadProduct() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // המחירים מפוענחים פעם אחת בלבד, בדיוק כפי שהוזנו — בלי עיגול, בלי קיזוז ובלי עמלה
+    const parsePrice = (v) => {
+      const n = parseFloat(String(v ?? "").replace(/,/g, "").trim());
+      return Number.isFinite(n) ? n : null;
+    };
+    const startingPrice = parsePrice(form.starting_price);
+    const buyNowPrice = String(form.buy_now_price ?? "").trim() ? parsePrice(form.buy_now_price) : null;
     // חסימת פרסום למשתמש שאינו מחובר
     if (!isAuthenticated) {
       setShowLoginModal(true);
       return;
     }
-    if (!form.title || !form.starting_price) { setError("יש למלא כותרת ומחיר התחלתי"); return; }
+    if (!form.title || startingPrice === null || startingPrice <= 0) { setError("יש למלא כותרת ומחיר התחלתי"); return; }
     if (imageFiles.length + existingImages.length === 0) { setError("יש להעלות לפחות תמונה אחת של המוצר"); return; }
-    if (form.buy_now_price && parseFloat(form.buy_now_price) <= parseFloat(form.starting_price)) {
+    if (buyNowPrice !== null && buyNowPrice <= startingPrice) {
       setError("מחיר היעד ל'קנה עכשיו' חייב להיות גבוה מהמחיר ההתחלתי"); return;
     }
     if (!form.seller_name || !form.seller_email || !form.seller_phone) {
@@ -267,8 +288,8 @@ export default function UploadProduct() {
         subcategory: form.subcategory,
         condition: form.condition,
         is_stock: form.is_stock,
-        starting_price: form.starting_price,
-        buy_now_price: form.buy_now_price,
+        starting_price: startingPrice,
+        buy_now_price: buyNowPrice,
         location: form.location,
         seller_phone: form.seller_phone,            seller_display_name: form.seller_display_name,
         seller_payment_method: form.seller_payment_methods[0] || "",
@@ -539,7 +560,7 @@ export default function UploadProduct() {
             <DollarSign className="h-4 w-4" style={{ color: "#e5893d" }} />
             מחיר התחלתי (₪) *
           </label>
-          <input type="number" min="1" value={form.starting_price} onChange={e => set("starting_price", e.target.value)}
+          <input type="text" inputMode="decimal" value={form.starting_price} onChange={e => set("starting_price", e.target.value)}
             placeholder="0"
             className="w-full px-4 py-3 text-lg font-bold bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#e5893d88] focus:ring-2 focus:ring-[#e5893d22] transition-all text-right" />
           <p className="text-xs text-gray-400 mt-2">המכרז יפתח במחיר זה ויימשך 24 שעות. ההצעה הגבוהה ביותר בסיום תזכה.</p>
@@ -550,7 +571,7 @@ export default function UploadProduct() {
             מחיר יעד ל"קנה עכשיו" (₪)
             <span className="text-xs text-gray-400 font-normal">— אופציונלי</span>
           </label>
-          <input type="number" min="1" value={form.buy_now_price} onChange={e => set("buy_now_price", e.target.value)}
+          <input type="text" inputMode="decimal" value={form.buy_now_price} onChange={e => set("buy_now_price", e.target.value)}
             placeholder="לדוגמה: 1500"
             className="w-full px-4 py-3 text-lg font-bold bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#00c85388] focus:ring-2 focus:ring-[#00c85322] transition-all text-right" />
           <p className="text-xs text-gray-400 mt-2">רכישה מיידית ללא מכרז: רוכש שילחץ "קנה עכשיו" יזכה במוצר במחיר זה, והמכרז יסתיים באופן מיידי.</p>
@@ -664,14 +685,14 @@ export default function UploadProduct() {
               className="mt-0.5 accent-[#e5893d]" />
             <span>אני מצהיר/ה כי התמונות ותיאור המוצר הינם שלי או שברשותי הזכויות לפרסומם, וכי פרסומם אינו מפר זכויות יוצרים של צד שלישי.</span>
           </label>
-          <label className="flex items-start gap-2.5 text-xs text-gray-500 leading-relaxed cursor-pointer">
-            <input type="checkbox" checked={agreedTerms} onChange={e => setAgreedTerms(e.target.checked)}
+          <div className="flex items-start gap-2.5 text-xs text-gray-500 leading-relaxed">
+            <input id="agreed-terms" type="checkbox" checked={agreedTerms} onChange={e => setAgreedTerms(e.target.checked)}
               className="mt-0.5 accent-[#e5893d]" />
-            <span>קראתי ואני מסכים/ה ל{" "}
+            <span><label htmlFor="agreed-terms" className="cursor-pointer">קראתי ואני מסכים/ה ל</label>{" "}
               <Link to="/terms?tab=terms" className="underline font-semibold" style={{ color: "#e5893d" }}>תנאי השימוש</Link>
               {" "}ול{" "}
               <Link to="/terms?tab=privacy" className="underline font-semibold" style={{ color: "#e5893d" }}>מדיניות הפרטיות</Link> של bidli.</span>
-          </label>
+          </div>
         </div>
 
         {error && (

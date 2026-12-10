@@ -14,12 +14,7 @@
     }
   ],
   "context_files": [],
-  "app_user_connector_configs": [
-    {
-      "connector_id": "6a3e8a0c06b00cb300e12166",
-      "enabled": true
-    }
-  ],
+  "app_user_connector_configs": [],
   "selected_skill_names": [],
   "selected_workspace_skill_ids": [
     "69ac9619a2a06c8cd6a9831e",

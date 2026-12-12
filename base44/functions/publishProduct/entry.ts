@@ -50,21 +50,26 @@ export default async function (req: Request): Promise<Response> {
       : [];
 
     if (!title || !Number.isFinite(startingPrice) || startingPrice <= 0) {
+      console.warn('publishProduct rejected: missing title or starting_price');
       return Response.json({ error: 'missing title or starting_price' }, { status: 400 });
     }
     if (buyNowPrice !== null && (!Number.isFinite(buyNowPrice) || buyNowPrice <= startingPrice)) {
+      console.warn('publishProduct rejected: buy_now_price must be above starting_price');
       return Response.json({ error: 'buy_now_price must be above starting_price' }, { status: 400 });
     }
     if (!paymentMethod) {
+      console.warn('publishProduct rejected: invalid payment method');
       return Response.json({ error: 'invalid payment method' }, { status: 400 });
     }
     const methodsToStore = paymentMethods.length ? paymentMethods : [paymentMethod];
     if (methodsToStore.includes('bank') && !bankDetails) {
+      console.warn('publishProduct rejected: bank details required');
       return Response.json({ error: 'bank details required' }, { status: 400 });
     }
     const subcategory = str(body.subcategory, 100);
     const condition = str(body.condition, 20);
     if (condition && !CONDITIONS.includes(condition)) {
+      console.warn('publishProduct rejected: invalid condition');
       return Response.json({ error: 'invalid condition' }, { status: 400 });
     }
     const description = str(body.description);
@@ -85,6 +90,7 @@ export default async function (req: Request): Promise<Response> {
 
     // סינון מילים פוגעניות — חסימת פרסום תוכן לא הולם
     if (containsProfanity(`${title} ${description} ${location}`)) {
+      console.warn('publishProduct rejected: profanity');
       return Response.json({ error: 'profanity' }, { status: 400 });
     }
 

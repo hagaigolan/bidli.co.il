@@ -323,10 +323,21 @@ export default function UploadProduct() {
       setDone(true);
     } catch (err) {
       // הצגת הסיבה האמיתית: העלאת תמונה נכשלה / השרת דחה את הפרסום / תקלת תקשורת
+      const data = err?.response?.data ?? err?.data ?? err?.body ?? {};
+      const code = String((data && (data.error || data.message)) || "").trim();
+      const codeMessages = {
+        profanity: "הטקסט מכיל מילה שאינה מורשית — נא לערוך את הכותרת או התיאור ולנסות שוב",
+        "invalid condition": "מצב המוצר שנבחר אינו תקין — נא לבחור מצב מהרשימה",
+        "invalid payment method": "אמצעי התשלום שנבחר אינו תקין — נא לבחור אמצעי תשלום מהרשימה",
+        "bank details required": "יש להזין פרטי חשבון בנק לקבלת ההעברה",
+        "missing title or starting_price": "יש למלא כותרת ומחיר התחלתי",
+        "buy_now_price must be above starting_price": "מחיר 'קנה עכשיו' חייב להיות גבוה מהמחיר ההתחלתי",
+      };
       const reason = err?.message ? String(err.message) : "";
-      setError(reason
-        ? `שגיאה בהעלאה, נסה שנית — ${reason}`
-        : "שגיאה בהעלאה, נסה שנית");
+      setError(codeMessages[code]
+        || (reason
+          ? `שגיאה בהעלאה, נסה שנית — ${reason}`
+          : "שגיאה בהעלאה, נסה שנית"));
     } finally {
       setLoading(false);
     }

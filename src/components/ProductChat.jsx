@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { MessageCircle, X, Send, Loader2, Phone } from "lucide-react";
 import { getProductFaqs } from "@/lib/productFaq";
+import { containsProfanity } from "@/lib/profanity";
 
 // מספר הוואטסאפ של הנהלת המכירה — החלף כאן (פורמט בינלאומי ללא +, למשל 972501234567).
 // אם ריק, נשלחת ברירת מחדל לטלפון המוכר של הפריט.
@@ -60,6 +61,10 @@ export default function ProductChat({ product, inline = false }) {
     e.preventDefault();
     const question = input.trim();
     if (!question || typing) return;
+    if (containsProfanity(`${question} ${askerName}`)) {
+      setMessages(m => [...m, { from: "bot", text: "ההודעה מכילה מילים שאינן מותרות — נא לערוך ולנסות שוב" }]);
+      return;
+    }
     setInput("");
     setMessages(m => [...m, { from: "user", text: question }]);
     setTyping(true);

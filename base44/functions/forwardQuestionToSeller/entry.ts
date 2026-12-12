@@ -2,6 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { sendGmail } from '../../shared/gmailSender.ts';
 import { sellerQuestionEmail } from '../../shared/notifyEmails.ts';
 import { isRateLimitedPersisted } from '../../shared/rateLimit.ts';
+import { containsProfanity } from '../../shared/contentSafety.ts';
 
 // Forwards a buyer's question from the product live chat to the seller's email
 // in real time, so the seller can reply fast and close the sale.
@@ -38,6 +39,11 @@ export default async function (req: Request): Promise<Response> {
     const q = (question || "").toString().trim().slice(0, 1000);
     if (!product_id || !q) {
       return Response.json({ error: 'missing product_id or question' }, { status: 400 });
+    }
+
+    if (containsProfanity(`${q} ${(asker_name || "").toString()}`)) {
+      console.warn("forwardQuestionToSeller rejected: profanity");
+      return Response.json({ error: "profanity" }, { status: 400 });
     }
 
     const product = await base44.asServiceRole.entities.Product.get(product_id).catch(() => null);

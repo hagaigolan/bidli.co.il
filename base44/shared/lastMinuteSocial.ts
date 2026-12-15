@@ -69,12 +69,15 @@ export async function postDemoBatchToInstagram(base44: any, deals: any[]): Promi
   const container = await call(`/${me.id}/media`, { image_url: imageUrl, caption }, "POST");
   if (!container?.id) return { ok: false, error: container?.error?.message || "יצירת הפוסט נכשלה" };
 
-  for (let i = 0; i < 6; i++) {
+  // המתנה לעיבוד הקונטיינר — איטי יותר לתמונות שנוצרות ב-AI, לכן עד 60 שניות
+  let ready = false;
+  for (let i = 0; i < 30; i++) {
     const st = await call(`/${container.id}`, { fields: "status_code" });
-    if (st?.status_code === "FINISHED") break;
+    if (st?.status_code === "FINISHED") { ready = true; break; }
     if (st?.status_code === "ERROR") return { ok: false, error: st?.status || "עיבוד התמונה נכשל" };
-    await sleep(1500);
+    await sleep(2000);
   }
+  if (!ready) return { ok: false, error: "עיבוד התמונה לא הסתיים בזמן" };
 
   const published = await call(`/${me.id}/media_publish`, { creation_id: container.id }, "POST");
   if (!published?.id) return { ok: false, error: published?.error?.message || "הפרסום נכשל" };

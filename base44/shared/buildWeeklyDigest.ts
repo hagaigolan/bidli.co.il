@@ -13,6 +13,11 @@ export function pickEndingAuctions(products, now) {
   const windowEnd = now + 48 * 3600 * 1000;
   return (products || [])
     .filter(p => p.ends_at && new Date(p.ends_at) > new Date(now) && new Date(p.ends_at) < new Date(windowEnd))
+    // הסרת מוצרי בדיקה לפני המיון והחיתוך — כדי שמכרזים אמיתיים ימלאו את חמשת המקומות
+    .filter(p => {
+      const title = typeof p.title === 'string' ? p.title : '';
+      return !title.includes('מוצר בדיקה') && !title.toLowerCase().includes('test product');
+    })
     .sort((a, b) => new Date(a.ends_at) - new Date(b.ends_at))
     .slice(0, 5);
 }

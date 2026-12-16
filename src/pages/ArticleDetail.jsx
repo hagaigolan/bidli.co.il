@@ -7,6 +7,7 @@ import { setPageMeta } from "@/lib/seo";
 import { ARTICLES } from "./ArticlesData.jsx";
 import ArticleAuctionCta from "@/components/ArticleAuctionCta";
 import QuickAnswer from "@/components/seo/QuickAnswer";
+import { AUTHOR_NAME, GUIDES_MODIFIED } from "@/lib/seoGraph";
 
 export default function ArticleDetail() {
   const { id } = useParams();
@@ -37,7 +38,7 @@ export default function ArticleDetail() {
       .finally(() => {
         if (!done) {
           const staticA = ARTICLES.find(a => a.id === id);
-          if (staticA) setArticle({ ...staticA, is_price_guide: false });
+          if (staticA) setArticle({ ...staticA, is_price_guide: false, is_static: true });
         }
         setLoading(false);
       });
@@ -66,10 +67,9 @@ export default function ArticleDetail() {
         dateModified: article.updated || article.date,
         inLanguage: "he",
         // ייחוס אמיתי: מאמר שנכתב בידי אדם מיוחס לאדם, תוכן מערכתי/סוכני — לארגון
-        author: article.author && !/AI|סוכן/i.test(article.author)
-          ? { "@type": "Person", name: article.author }
-          : { "@type": "Organization", name: "bidli" },
-        publisher: { "@type": "Organization", name: "bidli" },
+        // ייחוס אחיד: הכותב האחראי על תוכן האתר
+        author: { "@type": "Person", name: AUTHOR_NAME, url: "https://bidli.co.il/about" },
+        publisher: { "@id": "https://bidli.co.il/#organization" },
         mainEntityOfPage: window.location.href,
       },
     });
@@ -122,7 +122,10 @@ export default function ArticleDetail() {
           <div className="flex items-center gap-4 text-sm text-gray-500 mb-6 flex-wrap">
             <span className="flex items-center gap-1"><Clock className="h-4 w-4" />{article.readTime} דק׳ קריאה</span>
             {article.date && <span className="flex items-center gap-1"><Calendar className="h-4 w-4" />{new Date(article.date).toLocaleDateString("he-IL")}</span>}
-            <span>✍️ {article.author}</span>
+            <span>✍️ מאת {AUTHOR_NAME}</span>
+            <span className="flex items-center gap-1">
+              עודכן לאחרונה {new Date(article.updated || (article.is_static ? GUIDES_MODIFIED : article.date)).toLocaleDateString("he-IL")}
+            </span>
             {article.is_price_guide && article.price_updated_at && (
               <span className="text-xs px-2 py-0.5 rounded-full"
                 style={{ background: "#00a35c10", color: "#007938" }}>
@@ -156,9 +159,9 @@ export default function ArticleDetail() {
         <div className="rounded-2xl border border-gray-100 bg-gray-50/60 p-5 mt-8" dir="rtl">
           <p className="text-sm font-bold text-gray-800 mb-1.5">על התוכן הזה</p>
           <p className="text-xs leading-relaxed text-gray-500">
-            נכתב על ידי {article.author || "מערכת bidli"}
+            נכתב ונערך על ידי {AUTHOR_NAME}
             {article.date ? ` · פורסם ב-${new Date(article.date).toLocaleDateString("he-IL")}` : ""}
-            {article.updated ? ` · עודכן ב-${new Date(article.updated).toLocaleDateString("he-IL")}` : ""}.
+            {` · עודכן לאחרונה ב-${new Date(article.updated || (article.is_static ? GUIDES_MODIFIED : article.date)).toLocaleDateString("he-IL")}`}.
             {" "}המאמר הוא מידע כללי ואינו תחליף לבדיקה מקצועית של פריט מסוים.
           </p>
           {Array.isArray(article.sources) && article.sources.length > 0 && (

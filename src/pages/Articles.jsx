@@ -8,7 +8,7 @@ import KeywordLinkBlock from "@/components/seo/KeywordLinkBlock";
 import GeoLinkGrid from "@/components/geo/GeoLinkGrid";
 import PageFaq, { toFaqJsonLd } from "@/components/seo/PageFaq";
 import { GUIDES_FAQS } from "@/lib/faqContent";
-import { breadcrumbSchema } from "@/lib/seoGraph";
+import { breadcrumbSchema, AUTHOR_NAME } from "@/lib/seoGraph";
 
 const staticArticles = ARTICLES.map(a => ({
   id: a.id, title: a.title, excerpt: a.excerpt, tags: a.tags || [],
@@ -119,7 +119,7 @@ export default function Articles() {
                   <div className="flex items-center gap-4 text-xs text-gray-400">
                     <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{article.readTime} דק׳ קריאה</span>
                     {article.date && <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{new Date(article.date).toLocaleDateString("he-IL")}</span>}
-                    <span className="flex items-center gap-1">✍️ {article.author}</span>
+                    <span className="flex items-center gap-1">✍️ {AUTHOR_NAME}</span>
                   </div>
                 </div>
               </Link>

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { estimateItemValue } from "@/functions/estimateItemValue";
 import { setPageMeta } from "@/lib/seo";
 import { CATEGORIES } from "@/lib/productMeta";
+import GuideByline from "@/components/geo/GuideByline";
 import { Calculator, Sparkles, CheckCircle, GraduationCap, Upload, ArrowLeft } from "lucide-react";
 
 const CONFIDENCE_LABELS = {
@@ -73,6 +74,7 @@ export default function Valuation() {
           <p className="text-gray-500 text-sm">
             הזן פריט וקבל טווח שווי מוערך — מבוסס על מכירות שהסתיימו באתר ועל נתוני שוק האספנות. חינם, לפני פרסום מכרז.
           </p>
+          <GuideByline />
         </div>
       </div>
 

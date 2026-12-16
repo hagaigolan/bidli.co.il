@@ -52,6 +52,9 @@ export const CATEGORY_NAMES: string[] = [
 // תאריך השינוי האחרון של תבנית עמוד הקטגוריה
 const CATEGORY_PAGE_LASTMOD = "2026-11-18";
 
+// תאריך העדכון האחרון של תבנית עמוד המאמר (חתימת מחבר, תאריך עדכון, נתונים מובנים)
+const ARTICLE_TEMPLATE_UPDATED = "2026-12-16";
+
 // מאמרי המדור שנשמרים בקוד (src/pages/ArticlesData.jsx + articles-extra-*). תאריך הפרסום שלהם.
 export const STATIC_ARTICLES: { id: string; date: string }[] = [
   { id: "auction-guide", date: "2026-06-15" },
@@ -141,7 +144,9 @@ export function buildSitemapXml({ auctions, articles }: LiveSitemapInput): strin
   }
 
   for (const article of STATIC_ARTICLES) {
-    rows.push(urlRow(`/articles/${article.id}`, article.date, "monthly", "0.6"));
+    // תבנית עמוד המאמר עודכנה (חתימת מחבר ותאריך עדכון) — לכן lastmod לא מוקדם מתאריך העדכון
+    const lastmod = article.date > ARTICLE_TEMPLATE_UPDATED ? article.date : ARTICLE_TEMPLATE_UPDATED;
+    rows.push(urlRow(`/articles/${article.id}`, lastmod, "monthly", "0.6"));
   }
 
   for (const article of articles) {

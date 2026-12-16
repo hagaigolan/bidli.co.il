@@ -8,6 +8,7 @@ import KeywordLinkBlock from "@/components/seo/KeywordLinkBlock";
 import GeoLinkGrid from "@/components/geo/GeoLinkGrid";
 import PageFaq, { toFaqJsonLd } from "@/components/seo/PageFaq";
 import { GUIDES_FAQS } from "@/lib/faqContent";
+import { breadcrumbSchema } from "@/lib/seoGraph";
 
 const staticArticles = ARTICLES.map(a => ({
   id: a.id, title: a.title, excerpt: a.excerpt, tags: a.tags || [],
@@ -23,7 +24,14 @@ export default function Articles() {
     setPageMeta({
       title: "מאמרים ומדריכים על מכרזים, אמנות ואספנות | bidli",
       description: "מדריכי קנייה, מחירונים, טיפים לזיהוי והערכת שווי ותובנות מעולם המכרזים והאספנות — מהמומחים של bidli, פורטל המכרזים בישראל.",
-      jsonLd: [toFaqJsonLd(GUIDES_FAQS)],
+      url: "https://bidli.co.il/articles",
+      jsonLd: [
+        breadcrumbSchema([
+          { name: "בית", path: "/" },
+          { name: "מאמרים ומדריכים", path: "/articles" },
+        ]),
+        toFaqJsonLd(GUIDES_FAQS),
+      ],
     });
   }, []);
 

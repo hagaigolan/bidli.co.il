@@ -1,5 +1,8 @@
 // ── מנהל מטא-תגיות SEO/GEO לכל עמוד ──
 // כותרת, תיאור, Open Graph, Twitter, canonical, robots ו-JSON-LD (נתונים מובנים)
+// בכל עמוד נכתב גם גרף האתר הבסיסי מתוך seoGraph (Organization + WebSite).
+
+import { siteGraph, articleSchema } from "./seoGraph";
 
 export const DEFAULT_TITLE = "bidli — מכרזים אונליין בישראל | אמנות, תכשיטים, אספנות ועתיקות";
 export const DEFAULT_DESCRIPTION = "bidli — פורטל המכרזים המוביל בישראל. מכרזים חיים של אמנות, יודאיקה, תכשיטים, שעונים, מטבעות ובולים — הצע מחיר בזמן אמת, מכרזים נסגרים תוך 24 שעות, ללא עמלות נסתרות.";
@@ -26,7 +29,7 @@ function removeMeta(attr, key) {
 
 // ogTitle/ogDescription/ogType/product/url — מאפשרים תגי שיתוף ייעודיים לעמוד (למשל מכרז),
 // ותגי product:* מוסרים אוטומטית כשעוברים לעמוד שאין בו מחיר אמיתי.
-export function setPageMeta({ title, description, image, noindex, keywords, jsonLd, ogTitle, ogDescription, ogType, product, url } = {}) {
+export function setPageMeta({ title, description, image, noindex, keywords, jsonLd, ogTitle, ogDescription, ogType, product, url, guide } = {}) {
   document.title = title || DEFAULT_TITLE;
   upsertMeta("name", "description", description || DEFAULT_DESCRIPTION);
   if (keywords && Array.isArray(keywords)) upsertMeta("name", "keywords", keywords.filter(Boolean).join(", "));
@@ -67,17 +70,30 @@ export function setPageMeta({ title, description, image, noindex, keywords, json
   }
   canonical.setAttribute("href", pageUrl);
 
-  setPageJsonLd(jsonLd);
+  // גרף המדריך (Article עם מחבר ותאריכים) מתווסף אוטומטית לעמודי מדריכים
+  const guideGraph = guide
+    ? articleSchema({
+        headline: title || DEFAULT_TITLE,
+        description: description || DEFAULT_DESCRIPTION,
+        path: pageUrl,
+        image: ogImage,
+      })
+    : null;
+
+  writeJsonLd([guideGraph, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]);
 }
 
 // מעדכן אך ורק נתונים מובנים (JSON-LD) בלי לגעת בשאר המטא-תגיות —
 // שימושי בעמודים שבהם הרשימה מגיעה אחרי טעינת הנתונים
 export function setPageJsonLd(jsonLd) {
+  writeJsonLd(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []);
+}
+
+// כתיבת ה-JSON-LD ל-head: גרף האתר הבסיסי (Organization + WebSite) תמיד ראשון,
+// ואחריו הגרפים של העמוד. כל גרף נכתב כבלוק נפרד.
+function writeJsonLd(graphs) {
   document.head.querySelectorAll('script[data-seo-jsonld]').forEach(el => el.remove());
-  if (!jsonLd) return;
-  // מקבל גרף אחד או מערך של גרפים — כל אחד נכתב כבלוק JSON-LD נפרד
-  const graphs = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
-  graphs.forEach(graph => {
+  [...siteGraph(), ...graphs].filter(Boolean).forEach(graph => {
     const script = document.createElement("script");
     script.type = "application/ld+json";
     script.setAttribute("data-seo-jsonld", "true");

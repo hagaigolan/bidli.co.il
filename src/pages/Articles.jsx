@@ -65,7 +65,7 @@ export default function Articles() {
         <GeoLinkGrid
           title="מדריכים מרכזיים"
           links={[
-            { label: "מה זה בידלי ואיך זה עובד", to: "/what-is-bidli", desc: "מכרז של 24 שעות, תשלום ישיר למוכר ודמי טיפול 3%." },
+            { label: "מה זה בידלי ואיך זה עובד", to: "/what-is-bidli", desc: "מכרז של 24 שעות, תשלום ישיר למוכר וללא עמלות." },
             { label: "כמה שווה הפריט שלי", to: "/how-much-is-it-worth", desc: "הערכת שווי לפי קטגוריה, עם מחירי סגירה אמיתיים." },
             { label: "בידלי מול יד2 מול eBay", to: "/bidli-vs-yad2-ebay", desc: "השוואת מודל, עמלות, תשלום וקהל היעד." },
           ]}

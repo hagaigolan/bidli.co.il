@@ -19,6 +19,7 @@ export const AUTHOR_NAME = "חגאי גולן";
 export const SOCIAL_PROFILES = [
   "https://www.facebook.com/bidli24",
   "https://t.me/bidli24",
+  "https://www.tiktok.com/@bidli.co.il",
 ];
 
 // תאריכי שכבת המדריכים: פרסום ראשוני ועדכון אחרון

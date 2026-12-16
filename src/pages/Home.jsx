@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { setPageMeta } from "@/lib/seo";
+import PageFaq, { toFaqJsonLd } from "@/components/seo/PageFaq";
+import { HOME_FAQS } from "@/lib/faqContent";
 import { MapPin, Clock, Store, Zap, Flame } from "lucide-react";
 import DealsEndingSoon, { getEndingSoonDeals } from "@/components/DealsEndingSoon";
 import TrustSection from "@/components/TrustSection";
@@ -399,6 +401,7 @@ export default function Home() {
     setPageMeta({
       title: "בידלי — מכרזים של 24 שעות | קנו ומכרו במכירה פומבית",
       description: "מכרז חדש כל 24 שעות — פרסמו מוצר בחינם, הציעו הצעה, וזכו במחיר מנצח. אלקטרוניקה, שעונים, תכשיטים, אמנות ועוד. בידלי — אתר המכרזים של ישראל.",
+      jsonLd: [toFaqJsonLd(HOME_FAQS)],
     });
   }, []);
 
@@ -440,6 +443,7 @@ export default function Home() {
       <JustForYou />
       <CommunityStrip />
       <PopularSearches />
+      <PageFaq items={HOME_FAQS} title="שאלות נפוצות" intro="התשובות הקצרות על מכרז של 24 שעות, פרסום חינם והתשלום הישיר למוכר." />
       {/* מדריכים מרכזיים — קישורים פנימיים לעמודי הידע */}
       <div className="max-w-6xl mx-auto px-4 pb-8">
         <MainGuidesSection />

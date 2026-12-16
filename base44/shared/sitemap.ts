@@ -9,19 +9,19 @@ export type SitemapEntry = {
 
 // עמודים ציבוריים סטטיים. התאריך הוא תאריך השינוי האמיתי של קובץ העמוד (git).
 export const STATIC_PAGES: SitemapEntry[] = [
-  { path: "/", lastmod: "2026-11-14", changefreq: "daily", priority: "1.0" },
+  { path: "/", lastmod: "2026-12-16", changefreq: "daily", priority: "1.0" },
   { path: "/auctions", lastmod: "2026-11-18", changefreq: "hourly", priority: "0.9" },
-  { path: "/what-is-bidli", lastmod: "2026-11-18", changefreq: "monthly", priority: "0.8" },
-  { path: "/how-much-is-it-worth", lastmod: "2026-11-18", changefreq: "monthly", priority: "0.8" },
-  { path: "/bidli-vs-yad2-ebay", lastmod: "2026-11-18", changefreq: "monthly", priority: "0.8" },
-  { path: "/מכרז-24-שעות", lastmod: "2026-11-28", changefreq: "monthly", priority: "0.8" },
-  { path: "/articles", lastmod: "2026-11-18", changefreq: "daily", priority: "0.8" },
+  { path: "/what-is-bidli", lastmod: "2026-12-16", changefreq: "monthly", priority: "0.8" },
+  { path: "/how-much-is-it-worth", lastmod: "2026-12-16", changefreq: "monthly", priority: "0.8" },
+  { path: "/bidli-vs-yad2-ebay", lastmod: "2026-12-16", changefreq: "monthly", priority: "0.8" },
+  { path: "/מכרז-24-שעות", lastmod: "2026-12-16", changefreq: "monthly", priority: "0.8" },
+  { path: "/articles", lastmod: "2026-12-16", changefreq: "daily", priority: "0.8" },
   { path: "/about", lastmod: "2026-11-18", changefreq: "monthly", priority: "0.6" },
-  { path: "/valuation", lastmod: "2026-10-31", changefreq: "monthly", priority: "0.7" },
-  { path: "/valuation-piano", lastmod: "2026-12-10", changefreq: "monthly", priority: "0.7" },
-  { path: "/valuation-jewelry", lastmod: "2026-12-10", changefreq: "monthly", priority: "0.7" },
-  { path: "/valuation-antiques", lastmod: "2026-12-10", changefreq: "monthly", priority: "0.7" },
-  { path: "/valuation-coins", lastmod: "2026-12-10", changefreq: "monthly", priority: "0.7" },
+  { path: "/valuation", lastmod: "2026-12-16", changefreq: "monthly", priority: "0.7" },
+  { path: "/valuation-piano", lastmod: "2026-12-16", changefreq: "monthly", priority: "0.7" },
+  { path: "/valuation-jewelry", lastmod: "2026-12-16", changefreq: "monthly", priority: "0.7" },
+  { path: "/valuation-antiques", lastmod: "2026-12-16", changefreq: "monthly", priority: "0.7" },
+  { path: "/valuation-coins", lastmod: "2026-12-16", changefreq: "monthly", priority: "0.7" },
   { path: "/last-minute", lastmod: "2026-11-12", changefreq: "daily", priority: "0.7" },
   { path: "/experts", lastmod: "2026-10-31", changefreq: "monthly", priority: "0.6" },
   { path: "/barter", lastmod: "2026-10-31", changefreq: "weekly", priority: "0.6" },
@@ -32,13 +32,11 @@ export const STATIC_PAGES: SitemapEntry[] = [
 ];
 
 // הקטגוריות שמוגדרות בפועל בעמוד הקטגוריה (src/pages/Category.jsx)
+// קטגוריות סגורות (ללא מכרזים פעילים) אינן נכנסות למפת האתר:
+// יודאיקה, נומיסמטיקה, מטבעות ובולים הוסרו.
 export const CATEGORY_NAMES: string[] = [
   "אמנות",
-  "יודאיקה",
   "אספנות",
-  "נומיסמטיקה",
-  "מטבעות",
-  "בולים",
   "תכשיטים",
   "שעונים",
   "עיצוב הבית",

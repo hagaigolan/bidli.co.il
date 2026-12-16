@@ -111,6 +111,11 @@ export default function Footer() {
             <a href="mailto:mitugplus@gmail.com" className="hover:text-gray-500 transition-colors" dir="ltr">mitugplus@gmail.com</a>
           </div>
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <a href="https://www.facebook.com/bidli24" target="_blank" rel="noopener noreferrer" className="hover:text-gray-500 transition-colors">פייסבוק</a>
+            <a href="https://t.me/bidli24" target="_blank" rel="noopener noreferrer" className="hover:text-gray-500 transition-colors">טלגרם</a>
+            <a href="https://www.tiktok.com/@bidli.co.il" target="_blank" rel="noopener noreferrer" className="hover:text-gray-500 transition-colors">טיקטוק</a>
+          </div>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
             <Link to="/terms?tab=terms" className="hover:text-gray-500 transition-colors">תנאי שימוש</Link>
             <Link to="/terms?tab=privacy" className="hover:text-gray-500 transition-colors">מדיניות פרטיות</Link>
             <Link to="/terms?tab=cookies" className="hover:text-gray-500 transition-colors">מדיניות עוגיות</Link>

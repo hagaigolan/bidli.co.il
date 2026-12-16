@@ -2,7 +2,11 @@
 // כותרת, תיאור, Open Graph, Twitter, canonical, robots ו-JSON-LD (נתונים מובנים)
 // בכל עמוד נכתב גם גרף האתר הבסיסי מתוך seoGraph (Organization + WebSite).
 
-import { siteGraph, articleSchema } from "./seoGraph";
+import { siteGraph, articleSchema, SITE_URL } from "./seoGraph";
+
+// הקנוני הוא bidli.co.il. דומיין משנה (bidli.base44.app) מסומן noindex כדי שלא ייווצר כפילות.
+const PUBLIC_HOSTS = ["bidli.co.il", "www.bidli.co.il"];
+export const isPublicHost = () => PUBLIC_HOSTS.includes(window.location.hostname);
 
 export const DEFAULT_TITLE = "bidli — מכרזים אונליין בישראל | אמנות, תכשיטים, אספנות ועתיקות";
 export const DEFAULT_DESCRIPTION = "bidli — פורטל המכרזים המוביל בישראל. מכרזים חיים של אמנות, יודאיקה, תכשיטים, שעונים, מטבעות ובולים — הצע מחיר בזמן אמת, מכרזים נסגרים תוך 24 שעות, ללא עמלות נסתרות.";
@@ -20,7 +24,8 @@ function upsertMeta(attr, key, content) {
 }
 
 export function setRobotsMeta(noindex) {
-  upsertMeta("name", "robots", noindex ? "noindex, follow" : "index, follow");
+  const blocked = !!noindex || !isPublicHost();
+  upsertMeta("name", "robots", blocked ? "noindex, follow" : "index, follow");
 }
 
 function removeMeta(attr, key) {
@@ -35,7 +40,9 @@ export function setPageMeta({ title, description, image, noindex, keywords, json
   if (keywords && Array.isArray(keywords)) upsertMeta("name", "keywords", keywords.filter(Boolean).join(", "));
   setRobotsMeta(!!noindex);
 
-  const pageUrl = url || window.location.href;
+  // canonical נקי: בלי פרמטרים, ותמיד על הדומיין הקנוני
+  const cleanPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  const pageUrl = url && isPublicHost() ? url : `${isPublicHost() ? window.location.origin : SITE_URL}${cleanPath}`;
   const shareTitle = ogTitle || title || DEFAULT_TITLE;
   const shareDesc = ogDescription || description || DEFAULT_DESCRIPTION;
   const ogImage = image || DEFAULT_OG_IMAGE;

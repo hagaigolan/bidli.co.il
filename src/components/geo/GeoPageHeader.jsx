@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
+import GuideByline from "@/components/geo/GuideByline";
 
 /** כותרת עמוד GEO: פירורי לחם, כותרת ראשית, פסקת פתיחה ותיבת "בקצרה" לתשובה ישירה. */
 export default function GeoPageHeader({ title, lead, quickAnswer, breadcrumb = [] }) {
@@ -20,6 +21,7 @@ export default function GeoPageHeader({ title, lead, quickAnswer, breadcrumb = [
 
         <h1 className="mb-4 text-3xl font-black leading-tight text-gray-900 md:text-4xl">{title}</h1>
         {lead && <p className="max-w-3xl text-base leading-8 text-gray-600 md:text-lg">{lead}</p>}
+        <GuideByline />
 
         {quickAnswer && (
           <div className="mt-6 rounded-2xl border p-5" style={{ borderColor: "#e5893d40", background: "#e5893d0a" }}>

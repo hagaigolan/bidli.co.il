@@ -6,11 +6,17 @@ Allow: /functions/liveAuctions
 Disallow: /functions/
 Disallow: /api/
 
-# ── מנועי תשובות ו-AI: מאפשרים גישה לעמודים הציבוריים כדי ש-bidli יוכל להופיע בתשובות (GEO) ──
+# ── מנועי תשובות ו-AI שמייצרים הופעה בתשובות: גישה מלאה לעמודים הציבוריים ──
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-SearchBot
@@ -22,10 +28,10 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-# ── סורקי אימון בלבד — אינם משפיעים על הופעה בתשובות AI, ולכן נחסכים ──
-User-agent: GPTBot
+User-agent: FacebookBot
 Allow: /
 
+# ── סורקי אימון בלבד: אינם משפיעים על הופעה בתשובות AI, ולכן אינם נדרשים ──
 User-agent: Google-Extended
 Disallow: /
 

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { guidedPublishAssistant } from "@/functions/guidedPublishAssistant";
 import { Bot, Send, Sparkles, Loader2 } from "lucide-react";
+import { AI_FEATURES_ENABLED } from "@/lib/aiFeatures";
 
 // פרסום מודרך — צ'אט עם עוזר AI שממלא את שדות טופס הפרסום מתיאור בשיחה
 export default function GuidedPublishChat({ onApply }) {
@@ -16,6 +17,8 @@ export default function GuidedPublishChat({ onApply }) {
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, busy]);
+
+  if (!AI_FEATURES_ENABLED) return null;
 
   const send = async () => {
     const text = input.trim();

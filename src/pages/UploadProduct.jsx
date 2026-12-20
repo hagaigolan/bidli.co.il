@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Upload, Image, DollarSign, CheckCircle, Plus, X, Zap, Sparkles } from "lucide-react";
 import { improveDescription } from "@/functions/improveDescription";
+import { AI_FEATURES_ENABLED } from "@/lib/aiFeatures";
 import { SellerFomoBanner, SellerFomoBlock } from "@/components/SellerFomo";
 import GuidedPublishChat from "@/components/GuidedPublishChat";
 import { useAuth } from "@/lib/AuthContext";
@@ -501,7 +502,7 @@ export default function UploadProduct() {
               placeholder="תאר את המוצר בפירוט — מצב, גיל, מידות, היסטוריה..."
               rows={4}
               className="w-full px-4 py-3.5 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#e5893d88] focus:ring-2 focus:ring-[#e5893d22] transition-all text-right resize-none" />
-            <div className="flex items-center justify-between gap-2 mt-1.5">
+            <div className={AI_FEATURES_ENABLED ? "flex items-center justify-between gap-2 mt-1.5" : "hidden"}>
               <span className="text-xs text-gray-400">{aiError ? "" : "ה-AI ירחיב את התיאור שלך לכמה שורות מפורטות"}</span>
               <button type="button" onClick={handleImproveDescription} disabled={improving}
                 aria-label="לשפר באמצעות AI את תיאור המוצר"

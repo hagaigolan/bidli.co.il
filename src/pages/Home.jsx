@@ -34,6 +34,7 @@ import RelatedArticle from "@/components/RelatedArticle";
 import MainGuidesSection from "@/components/MainGuidesSection";
 import { isPromoted, promotedFirst } from "@/lib/promotion";
 import SortBar from "@/components/SortBar";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 import { sortProducts } from "@/lib/auctionSort";
 
 const AuctionEntity = base44.entities.Auction;
@@ -322,6 +323,7 @@ function UpcomingAuctionsSection({ products }) {
                 </div>
                 <div className="p-3" dir="rtl">
                   <h3 className="font-bold text-gray-900 text-xs leading-snug mb-1.5 line-clamp-1">{product.title}</h3>
+                  <SellerTypeBadge sellerType={product.seller_type} className="mb-1" />
                   {product.location && (
                     <div className="flex items-center gap-1 text-xs text-gray-400 mb-2">
                       <MapPin className="h-3 w-3 flex-shrink-0" />

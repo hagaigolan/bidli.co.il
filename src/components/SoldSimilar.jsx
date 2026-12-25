@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { CheckCircle, Clock } from "lucide-react";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 // מדור אמון — מכרזים דומים מאותה קטגוריה שהסתיימו ונמכרו בפועל,
 // עם המחירים הסופיים שלהם, כדי לעזור למציע להעריך את שווי השוק.
@@ -51,6 +52,7 @@ export default function SoldSimilar({ category, excludeId }) {
             </div>
             <div className="p-3" dir="rtl">
               <h3 className="font-bold text-gray-900 text-xs leading-snug mb-1.5 line-clamp-1">{p.title}</h3>
+              <SellerTypeBadge sellerType={p.seller_type} className="mb-1" />
               <div className="flex items-center justify-between">
                 <p className="font-black text-sm" style={{ color: "#00a35c" }}>₪{(p.current_price || 0).toLocaleString()}</p>
                 {p.ends_at && (

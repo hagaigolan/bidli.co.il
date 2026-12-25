@@ -20,6 +20,7 @@ export function recordRecentlyViewed(product) {
     image_url: product.image_url || (product.image_urls?.[0] || ""),
     price: product.current_price || product.starting_price || 0,
     ends_at: product.ends_at || "",
+    seller_type: product.seller_type || "",
   };
   const rest = getRecentlyViewed().filter((p) => p.id !== entry.id);
   try {

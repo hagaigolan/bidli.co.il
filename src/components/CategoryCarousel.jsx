@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Clock, ChevronLeft, ChevronRight, TrendingUp } from "lucide-react";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 // קרוסלה אופקית של מכרזים לקטגוריה — סטנדרט "עכשיו בלוח" עם חצי ניווט
 function MiniTimer({ endsAt }) {
@@ -71,6 +72,7 @@ function CarouselStrip({ category, items, accent }) {
             </div>
             <div className="p-2.5" dir="rtl">
               <h4 className="font-bold text-gray-900 text-xs leading-snug mb-1.5 line-clamp-1">{p.title}</h4>
+              <SellerTypeBadge sellerType={p.seller_type} className="mb-1" />
               <div className="flex items-center justify-between gap-1.5">
                 <p className="font-black text-sm text-gray-900 whitespace-nowrap">
                   ₪{(p.current_price || p.starting_price || 0).toLocaleString()}

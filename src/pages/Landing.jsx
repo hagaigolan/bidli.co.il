@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { setPageMeta } from "@/lib/seo";
 import { MapPin, Gavel, ChevronLeft, Flame } from "lucide-react";
 import { LANDING_PAGES } from "@/lib/landingContent";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 // דף נחיתה לשאילתת חיפוש ממוקדת — מציג את מכרזי הקטגוריה החיים + FAQ עם נתונים מובנים
 export default function Landing() {
@@ -122,6 +123,7 @@ export default function Landing() {
                   </div>
                   <div className="p-3">
                     <h3 className="font-bold text-gray-900 text-xs leading-snug mb-1.5 line-clamp-1">{p.title}</h3>
+                    <SellerTypeBadge sellerType={p.seller_type} className="mb-1" />
                     {p.location && (
                       <div className="flex items-center gap-1 text-xs text-gray-400 mb-1.5">
                         <MapPin className="h-3 w-3" /> <span className="truncate">{p.location}</span>

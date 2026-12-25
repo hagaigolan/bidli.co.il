@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { History } from "lucide-react";
 import { getRecentlyViewed } from "@/lib/recentlyViewed";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 // רצועת "נצפו לאחרונה" — מוצגת רק למי שיש לו היסטוריית צפייה במכשיר
 export default function RecentlyViewed({ excludeId, className = "" }) {
@@ -40,6 +41,7 @@ export default function RecentlyViewed({ excludeId, className = "" }) {
             </div>
             <div className="p-2">
               <p className="text-xs font-semibold text-gray-800 line-clamp-2 leading-snug">{p.title}</p>
+              <SellerTypeBadge sellerType={p.seller_type} className="mt-1" />
               <p className="text-xs font-black mt-1" style={{ color: "#e5893d" }}>
                 ₪{Number(p.price || 0).toLocaleString()}
               </p>

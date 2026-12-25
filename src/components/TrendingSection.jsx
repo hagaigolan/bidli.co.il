@@ -2,6 +2,7 @@ import { Flame, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import LiveCardStats from "@/components/LiveCardStats";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 // מדור "המדוברים כרגע באתר" — המכרזים הפעילים עם הכי הרבה הצעות (נתונים אמיתיים)
 function MiniCountdown({ endsAt }) {
@@ -60,6 +61,7 @@ export default function TrendingSection({ products }) {
               </div>
               <div className="p-3" dir="rtl">
                 <h3 className="font-bold text-gray-900 text-xs leading-snug mb-1.5 line-clamp-1">{p.title}</h3>
+                <SellerTypeBadge sellerType={p.seller_type} className="mb-1" />
                 {p.location && (
                   <div className="flex items-center gap-1 text-xs text-gray-400 mb-2">
                     <MapPin className="h-3 w-3 flex-shrink-0" />

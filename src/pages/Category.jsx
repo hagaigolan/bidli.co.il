@@ -9,6 +9,7 @@ import { setPageMeta, setPageJsonLd } from "@/lib/seo";
 import { SUBCATEGORIES } from "@/lib/subcategories";
 import { categoryHeading, categoryIntro } from "@/lib/categorySeo";
 import RelatedArticle from "@/components/RelatedArticle";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 import GuidesLinksBlock from "@/components/seo/GuidesLinksBlock";
 
 const CATEGORIES = {
@@ -226,6 +227,7 @@ export default function Category() {
                   </div>
                   <div className="p-3">
                     <h3 className="font-semibold text-gray-800 text-xs mb-2 line-clamp-2">{item.title}</h3>
+                    <SellerTypeBadge sellerType={item.seller_type} className="mb-1.5" />
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-gray-900">₪{item.current_price?.toLocaleString() || item.starting_price?.toLocaleString()}</span>
                       <span className="text-white text-xs px-3 py-1.5 rounded-xl font-semibold"

@@ -7,6 +7,7 @@ import { visualSearch } from "@/functions/visualSearch";
 import { addRecentSearch, getRecentSearches } from "@/lib/searchHistory";
 import { searchProducts } from "@/lib/smartSearch";
 import { setPageMeta } from "@/lib/seo";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 import { isLiveAuction } from "@/lib/countdown";
 
 function useCountdown(endsAt) {
@@ -55,6 +56,7 @@ function ResultCard({ product }) {
       </div>
       <div className="p-3" dir="rtl">
         <h3 className="font-bold text-gray-900 text-xs mb-1 line-clamp-1">{product.title}</h3>
+        <SellerTypeBadge sellerType={product.seller_type} className="mb-1" />
         {product.category && (
           <div className="flex items-center gap-1 text-xs text-gray-400 mb-1">
             <Tag className="h-3 w-3" /><span>{product.category}</span>

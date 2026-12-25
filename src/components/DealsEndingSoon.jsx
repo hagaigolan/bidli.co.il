@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Flame } from "lucide-react";
 import LiveCardStats from "@/components/LiveCardStats";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 function DealCountdown({ endsAt }) {
   const calc = () => {
@@ -80,6 +81,7 @@ export default function DealsEndingSoon({ products }) {
               </div>
               <div className="p-2.5">
                 <p className="font-bold text-gray-900 text-xs leading-snug line-clamp-1 mb-1">{p.title}</p>
+                <SellerTypeBadge sellerType={p.seller_type} className="mb-1" />
                 <div className="flex items-center justify-between gap-1">
                   <p className="font-black text-sm text-gray-900">₪{(p.current_price || p.starting_price || 0).toLocaleString()}</p>
                   <DealCountdown endsAt={p.ends_at} />

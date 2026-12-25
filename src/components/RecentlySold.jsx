@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { CheckCircle, Trophy } from "lucide-react";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 // "נמכרו לאחרונה" — מכרזים שהסתיימו ונמכרו בפועל, עם הזוכים, המחירים והתמונות
 export default function RecentlySold() {
@@ -51,6 +52,7 @@ export default function RecentlySold() {
               </div>
               <div className="p-3" dir="rtl">
                 <h3 className="font-bold text-gray-900 text-xs leading-snug mb-1.5 line-clamp-1">{p.title}</h3>
+                <SellerTypeBadge sellerType={p.seller_type} className="mb-1" />
                 {p.highest_bidder && (
                   <p className="flex items-center gap-1 text-xs font-semibold mb-1.5" style={{ color: "#00a35c" }}>
                     <Trophy className="h-3 w-3 flex-shrink-0" aria-hidden="true" />

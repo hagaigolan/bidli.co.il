@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Clock, Tag, MapPin, Sparkles } from "lucide-react";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 function useCountdown(endsAt) {
   const calc = () => {
@@ -39,6 +40,7 @@ function MiniCard({ product }) {
       </div>
       <div className="p-3" dir="rtl">
         <h3 className="font-bold text-gray-900 text-xs mb-1 line-clamp-1">{product.title}</h3>
+        <SellerTypeBadge sellerType={product.seller_type} className="mb-1" />
         {product.category && (
           <div className="flex items-center gap-1 text-xs text-gray-400 mb-2">
             <Tag className="h-3 w-3" /><span>{product.category}</span>

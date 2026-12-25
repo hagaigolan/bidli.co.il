@@ -6,6 +6,7 @@ import SellerTrustProfile from "@/components/SellerTrustProfile";
 import ReviewsBio from "@/components/ReviewsBio";
 import { MapPin, Clock, Flame, Package, Store, Tag, TrendingUp, Bell, BellOff } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 function CardTimer({ endsAt }) {
   const calc = () => {
@@ -56,6 +57,7 @@ function ProductCard({ product }) {
       </div>
       <div className="p-3" dir="rtl">
         <h3 className="font-bold text-gray-900 text-xs leading-snug mb-1.5 line-clamp-1">{product.title}</h3>
+        <SellerTypeBadge sellerType={product.seller_type} className="mb-1" />
         {product.location && (
           <div className="flex items-center gap-1 text-xs text-gray-400 mb-2">
             <MapPin className="h-3 w-3 flex-shrink-0" />

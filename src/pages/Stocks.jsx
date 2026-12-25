@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { MapPin, Clock, TrendingUp, Plus } from "lucide-react";
 import { setPageMeta } from "@/lib/seo";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 function CountdownBadge({ endsAt }) {
   const calc = () => {
@@ -114,6 +115,7 @@ export default function Stocks() {
                 </div>
                 <div className="p-3">
                   <h3 className="font-bold text-gray-900 text-xs leading-snug mb-1 line-clamp-2">{product.title}</h3>
+                  <SellerTypeBadge sellerType={product.seller_type} className="mb-1" />
                   {product.location && (
                     <div className="flex items-center gap-1 text-xs text-gray-400 mb-2">
                       <MapPin className="h-3 w-3 flex-shrink-0" />

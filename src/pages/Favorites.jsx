@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Heart, Trash2 } from "lucide-react";
 import { getOwnerKey } from "@/lib/favorites";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 function useCountdown(endsAt) {
   const calcLeft = () => {
@@ -22,7 +23,7 @@ function useCountdown(endsAt) {
   return left;
 }
 
-function FavCard({ fav, onRemove }) {
+function FavCard({ fav, sellerType, onRemove }) {
   const left = useCountdown(fav.product_ends_at);
   const ended = fav.product_ends_at && new Date(fav.product_ends_at) <= new Date();
 
@@ -48,6 +49,7 @@ function FavCard({ fav, onRemove }) {
         </div>
         <div className="p-3" dir="rtl">
           <h3 className="font-bold text-gray-900 text-xs line-clamp-1">{fav.product_title || "פריט"}</h3>
+          <SellerTypeBadge sellerType={sellerType} className="mt-1" />
         </div>
       </Link>
       <button onClick={onRemove}
@@ -62,6 +64,7 @@ function FavCard({ fav, onRemove }) {
 export default function Favorites() {
   const [favs, setFavs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [sellerTypes, setSellerTypes] = useState({});
 
   useEffect(() => {
     base44.entities.Favorite.filter({ owner_key: getOwnerKey() }, "-created_date", 100)
@@ -69,6 +72,20 @@ export default function Favorites() {
       .catch(() => setFavs([]))
       .finally(() => setLoading(false));
   }, []);
+
+  // סוג המוכר נלקח מהמכרז עצמו — לצורך תג "עוסק" על הכרטיס
+  useEffect(() => {
+    const ids = favs.map(f => f.product_id).filter(Boolean);
+    if (!ids.length) { setSellerTypes({}); return; }
+    base44.entities.Product.filter({ id: { $in: ids } })
+      .then(res => {
+        const list = Array.isArray(res) ? res : (res?.items || []);
+        const map = {};
+        list.forEach(p => { map[p.id] = p.seller_type; });
+        setSellerTypes(map);
+      })
+      .catch(() => setSellerTypes({}));
+  }, [favs]);
 
   const remove = async (fav) => {
     try {
@@ -122,7 +139,7 @@ export default function Favorites() {
                   מכרזים פעילים ({active.length})
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {active.map(fav => <FavCard key={fav.id} fav={fav} onRemove={() => remove(fav)} />)}
+                  {active.map(fav => <FavCard key={fav.id} fav={fav} sellerType={sellerTypes[fav.product_id]} onRemove={() => remove(fav)} />)}
                 </div>
               </div>
             )}
@@ -130,7 +147,7 @@ export default function Favorites() {
               <div>
                 <h2 className="text-sm font-bold text-gray-700 mb-4">הסתיימו ({ended.length})</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 opacity-80">
-                  {ended.map(fav => <FavCard key={fav.id} fav={fav} onRemove={() => remove(fav)} />)}
+                  {ended.map(fav => <FavCard key={fav.id} fav={fav} sellerType={sellerTypes[fav.product_id]} onRemove={() => remove(fav)} />)}
                 </div>
               </div>
             )}

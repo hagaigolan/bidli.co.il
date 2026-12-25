@@ -4,6 +4,7 @@ import { Sparkles, Pencil, Check, Package } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { parseDbDate } from "@/lib/time";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 
 const INTEREST_CATEGORIES = [
   { name: "אמנות", icon: "🎨" },
@@ -56,6 +57,7 @@ function RecCard({ product }) {
       </div>
       <div className="p-2.5" dir="rtl">
         <p className="text-xs font-bold text-gray-800 truncate group-hover:text-[#e5893d] transition-colors">{product.title}</p>
+        <SellerTypeBadge sellerType={product.seller_type} className="mt-1" />
         <div className="flex items-center justify-between mt-1">
           <span className="text-sm font-black" style={{ color: "#e5893d" }}>
             ₪{(product.current_price || product.starting_price || 0).toLocaleString()}

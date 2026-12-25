@@ -17,6 +17,7 @@ import { AUCTIONS_SORT_OPTIONS, sortProducts } from "@/lib/auctionSort";
 import { resolveCenter, withinRadius } from "@/lib/distance";
 import { MAKER_KEYS, MODEL_KEYS } from "@/lib/categoryAttributes";
 import AuctionsFaq, { AUCTIONS_FAQS } from "@/components/seo/AuctionsFaq";
+import SellerTypeBadge from "@/components/SellerTypeBadge";
 import { isLiveAuction } from "@/lib/countdown";
 
 function useCountdown(endsAt) {
@@ -75,6 +76,7 @@ function AuctionCard({ product }) {
       </div>
       <div className="p-3" dir="rtl">
         <h3 className="font-bold text-gray-900 text-xs mb-1 line-clamp-1">{product.title}</h3>
+        <SellerTypeBadge sellerType={product.seller_type} className="mb-1" />
         {product.category && (
           <div className="flex items-center gap-1 text-xs text-gray-400 mb-1">
             <Tag className="h-3 w-3" /><span>{product.category}</span>

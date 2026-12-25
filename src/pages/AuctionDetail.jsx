@@ -393,12 +393,20 @@ export default function AuctionDetail() {
             url: canonicalUrl,
             validFrom: product.created_date || undefined,
             priceValidUntil: product.ends_at,
-            hasMerchantReturnPolicy: {
-              "@type": "MerchantReturnPolicy",
-              returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
-              applicableCountry: "IL",
-              merchantReturnLink: "https://bidli.co.il/terms?tab=returns",
-            },
+            hasMerchantReturnPolicy: product.seller_type === "dealer"
+              ? {
+                "@type": "MerchantReturnPolicy",
+                applicableCountry: "IL",
+                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                merchantReturnDays: 14,
+                merchantReturnLink: "https://bidli.co.il/terms?tab=returns",
+              }
+              : {
+                "@type": "MerchantReturnPolicy",
+                returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+                applicableCountry: "IL",
+                merchantReturnLink: "https://bidli.co.il/terms?tab=returns",
+              },
             shippingDetails: {
               "@type": "OfferShippingDetails",
               shippingDestination: { "@type": "DefinedRegion", addressCountry: "IL" },
@@ -1210,6 +1218,20 @@ export default function AuctionDetail() {
                   className="pt-1"
                 />
               )}
+              {/* ── סוג מוכר ומדיניות החזרה ── */}
+              <div className="rounded-xl border p-3" style={{ borderColor: "#e5e7eb", background: "#f9fafb" }}>
+                <p className="text-sm font-bold text-gray-800">
+                  סוג מוכר: {product.seller_type === "dealer" ? "עוסק" : "פרטי"}
+                </p>
+                <p className="text-xs leading-6 text-gray-600 mt-1">
+                  {product.seller_type === "dealer"
+                    ? "ביטול עסקה תוך 14 יום לפי חוק"
+                    : "אין החזרה אלא אם המוכר הצהיר אחרת"}
+                </p>
+                <Link to="/terms?tab=returns" className="inline-block mt-1 text-xs font-bold underline" style={{ color: "#3e6b8a" }}>
+                  לתנאי ההחזרות
+                </Link>
+              </div>
             </div>
 
             {product.description && (

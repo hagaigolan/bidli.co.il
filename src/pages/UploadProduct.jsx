@@ -24,6 +24,7 @@ export default function UploadProduct() {
   const [form, setForm] = useState({
     title: "", description: "", category: "", subcategory: "", condition: "מצב מעולה",
     seller_display_name:"",
+    seller_type: "private",
     starting_price: "", buy_now_price: "", location: "", seller_name: "", seller_email: "", seller_phone: "",
     seller_payment_methods: [], seller_payme_phone: "", seller_bank_details: "",
     is_stock: false, attributes: {},
@@ -100,6 +101,7 @@ export default function UploadProduct() {
         category: d.category || "",
         subcategory: d.subcategory || "",
         condition: d.condition || f.condition,
+        seller_type: d.seller_type || "private",
         location: d.location || "",
         starting_price: d.starting_price != null ? String(d.starting_price) : "",
         buy_now_price: d.buy_now_price != null ? String(d.buy_now_price) : "",
@@ -126,6 +128,7 @@ export default function UploadProduct() {
         category: p.category || "",
         subcategory: p.subcategory || "",
         condition: p.condition || f.condition,
+        seller_type: p.seller_type || "private",
         location: p.location || "",
         starting_price: p.starting_price != null ? String(p.starting_price) : "",
         buy_now_price: p.buy_now_price != null ? String(p.buy_now_price) : "",
@@ -288,6 +291,7 @@ export default function UploadProduct() {
         category: form.category,
         subcategory: form.subcategory,
         condition: form.condition,
+        seller_type: form.seller_type || "private",
         is_stock: form.is_stock,
         starting_price: startingPrice,
         buy_now_price: buyNowPrice,
@@ -369,7 +373,7 @@ export default function UploadProduct() {
               style={{ background: "linear-gradient(135deg, #e5893d, #3e6b8a)" }}>
               לכל המכרזים
             </button>
-            <button onClick={() => { setDone(false); setForm({ title:"",description:"",category:"",subcategory:"",condition:"מצב מעולה",starting_price:"",buy_now_price:"",location:"",seller_name:"",seller_email:"",seller_phone:"",seller_payment_methods:[],seller_payme_phone:"",seller_bank_details:"",is_stock:false,attributes:{} }); setImageFiles([]); setImagePreviews([]); setExistingImages([]); setIsRepublish(false); }}
+            <button onClick={() => { setDone(false); setForm({ title:"",description:"",category:"",subcategory:"",condition:"מצב מעולה",seller_type:"private",starting_price:"",buy_now_price:"",location:"",seller_name:"",seller_email:"",seller_phone:"",seller_payment_methods:[],seller_payme_phone:"",seller_bank_details:"",is_stock:false,attributes:{} }); setImageFiles([]); setImagePreviews([]); setExistingImages([]); setIsRepublish(false); }}
               className="text-gray-600 text-sm px-6 py-2.5 rounded-xl font-semibold border border-gray-200 hover:bg-gray-50">
               העלה מוצר נוסף
             </button>
@@ -623,6 +627,25 @@ export default function UploadProduct() {
               <p className="text-xs text-gray-400 mt-1">אופציונלי — השם שיוצג בעמוד המכרז במקום שם החשבון (עד 80 תווים)</p>
             </div>
           )}
+          {/* סוג מוכר — ברירת מחדל "פרטי"; אינו חוסם פרסום גם אם לא נבחר במפורש */}
+          <div>
+            <label className="block text-xs text-gray-500 mb-1">סוג מוכר</label>
+            <div className="grid grid-cols-2 gap-2">
+              {[["private", "פרטי"], ["dealer", "עוסק"]].map(([value, label]) => {
+                const selected = (form.seller_type || "private") === value;
+                return (
+                  <button key={value} type="button" onClick={() => set("seller_type", value)} aria-pressed={selected}
+                    className="py-3 rounded-xl text-sm font-bold border transition-all"
+                    style={selected
+                      ? { borderColor: "#e5893d", color: "#e5893d", background: "#e5893d10" }
+                      : { borderColor: "#e5e7eb", color: "#6b7280", background: "#fff" }}>
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs text-gray-400 mt-1">עוסק מחויב בביטול עסקה תוך 14 יום לפי חוק; מוכר פרטי — אין החזרה אלא אם הוצהר אחרת</p>
+          </div>
           {/* אמצעי תשלום לקבלת הכסף */}
           <div className="p-4 rounded-2xl" style={{ background: "linear-gradient(135deg, #00c85308, #00e67605)", border: "1px solid #00c85322" }}>
             <label className="block text-sm font-semibold text-gray-700 mb-1.5">אמצעי תשלום לקבלת הכסף *</label>

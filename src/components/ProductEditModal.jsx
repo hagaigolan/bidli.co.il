@@ -12,6 +12,7 @@ export default function ProductEditModal({ product, onClose, onSaved }) {
     description: product.description || "",
     category: product.category || "",
     condition: product.condition || CONDITIONS[1],
+    seller_type: product.seller_type === "dealer" ? "dealer" : "private",
     location: product.location || "",
     starting_price: String(product.starting_price ?? ""),
     buy_now_price: product.buy_now_price != null ? String(product.buy_now_price) : "",
@@ -48,6 +49,7 @@ export default function ProductEditModal({ product, onClose, onSaved }) {
         description: form.description,
         category: form.category,
         condition: form.condition,
+        seller_type: form.seller_type === "dealer" ? "dealer" : "private",
         location: form.location,
         is_stock: form.is_stock,
         has_certificate: form.has_certificate,
@@ -112,6 +114,25 @@ export default function ProductEditModal({ product, onClose, onSaved }) {
               <MobileSelect id="edit-condition" value={form.condition} onChange={v => set("condition", v)}
                 options={CONDITIONS} title="מצב המוצר" className={inputCls} />
             </div>
+          </div>
+
+          <div>
+            <span className="block text-xs text-gray-500 mb-1">סוג מוכר</span>
+            <div className="grid grid-cols-2 gap-3">
+              {[["private", "פרטי"], ["dealer", "עוסק"]].map(([value, label]) => {
+                const selected = form.seller_type === value;
+                return (
+                  <button key={value} type="button" onClick={() => set("seller_type", value)} aria-pressed={selected}
+                    className="py-2.5 rounded-xl text-sm font-bold border transition-all"
+                    style={selected
+                      ? { borderColor: "#e5893d", color: "#e5893d", background: "#e5893d10" }
+                      : { borderColor: "#e5e7eb", color: "#6b7280", background: "#fff" }}>
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs text-gray-400 mt-1">עוסק מחויב בביטול עסקה תוך 14 יום לפי חוק; מוכר פרטי — אין החזרה אלא אם הוצהר אחרת</p>
           </div>
 
           <button type="button" onClick={() => set("is_stock", !form.is_stock)} aria-pressed={form.is_stock}

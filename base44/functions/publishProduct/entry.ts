@@ -72,6 +72,8 @@ export default async function (req: Request): Promise<Response> {
       console.warn('publishProduct rejected: invalid condition');
       return Response.json({ error: 'invalid condition' }, { status: 400 });
     }
+    // סוג מוכר — dealer או private בלבד; ברירת המחדל private (גם כשלא נשלח שדה)
+    const sellerType = body.seller_type === 'dealer' ? 'dealer' : 'private';
     const description = str(body.description);
     const location = str(body.location, 120);
 
@@ -113,6 +115,7 @@ export default async function (req: Request): Promise<Response> {
       seller_user_id: me.id,
       seller_photo_url: me.photo_url || '',
         seller_display_name: me.email === "hagaigol1@gmail.com" ? str(body.seller_display_name, 80) : undefined,
+      seller_type: sellerType,
       // פרטי קבלת התשלום — קלט לקוחי לגיטימי
       seller_phone: str(body.seller_phone, 40),
       seller_payment_method: paymentMethod,

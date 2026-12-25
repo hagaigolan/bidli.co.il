@@ -11,6 +11,8 @@ export default function ProfileEditModal({ onClose, onSaved }) {
   const [phone, setPhone] = useState(() => authUser?.phone || localStorage.getItem("profile_phone") || "");
   const [nickname, setNickname] = useState(() => authUser?.nickname || localStorage.getItem("bidder_nickname") || "");
   const [photoUrl, setPhotoUrl] = useState(() => localStorage.getItem("profile_photo_url") || authUser?.photo_url || "");
+  // סוג מוכר — נשמר בפרופיל המשתמש; ברירת מחדל "פרטי" (גם כשאין ערך שמור)
+  const [sellerType, setSellerType] = useState(() => authUser?.seller_type === "dealer" ? "dealer" : "private");
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -58,6 +60,7 @@ export default function ProfileEditModal({ onClose, onSaved }) {
           const data = { phone: phone.trim() };
           if (nickname.trim()) data.nickname = nickname.trim();
           if (photoUrl) data.photo_url = photoUrl;
+          data.seller_type = sellerType === "dealer" ? "dealer" : "private";
           await base44.auth.updateMe(data);
         } catch {}
       }
@@ -146,6 +149,26 @@ export default function ProfileEditModal({ onClose, onSaved }) {
                 <input value={nickname} onChange={e => setNickname(e.target.value)}
                   placeholder="הכינוי שיוצג לקונים" className={inputCls} />
               </div>
+              {isAuthenticated && (
+                <div>
+                  <span className="block text-xs text-gray-500 mb-1">סוג מוכר</span>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[["private", "פרטי"], ["dealer", "עוסק"]].map(([value, label]) => {
+                      const selected = sellerType === value;
+                      return (
+                        <button key={value} type="button" onClick={() => setSellerType(value)} aria-pressed={selected}
+                          className="py-2.5 rounded-xl text-sm font-bold border transition-all"
+                          style={selected
+                            ? { borderColor: "#e5893d", color: "#e5893d", background: "#e5893d10" }
+                            : { borderColor: "#e5e7eb", color: "#6b7280", background: "#fff" }}>
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="text-xs text-gray-400 mt-1">עוסק מחויב בביטול עסקה תוך 14 יום לפי חוק; מוכר פרטי — אין החזרה אלא אם הוצהר אחרת</p>
+                </div>
+              )}
             </div>
 
             {error && <p className="text-xs text-red-500 mb-3" role="alert">{error}</p>}

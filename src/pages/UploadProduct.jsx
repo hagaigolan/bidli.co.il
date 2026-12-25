@@ -29,6 +29,9 @@ export default function UploadProduct() {
     seller_payment_methods: [], seller_payme_phone: "", seller_bank_details: "",
     is_stock: false, attributes: {},
   });
+  // סוג המוכר מאותחל מהפרופיל, אלא אם הטיוטה השמורה קבעה ערך משלה
+  const sellerTypeFromDraft = useRef(false);
+  const profileSellerTypeRef = useRef(null);
   const [imageFiles, setImageFiles] = useState([]);
   const [imagePreviews, setImagePreviews] = useState([]);
   const [existingImages, setExistingImages] = useState([]);
@@ -69,6 +72,7 @@ export default function UploadProduct() {
     try {
       const d = JSON.parse(localStorage.getItem("bidli_upload_draft") || "null");
       if (!d) return;
+      sellerTypeFromDraft.current = true;
       setForm(f => ({
         ...f,
         ...d,
@@ -155,8 +159,12 @@ export default function UploadProduct() {
       if (!me) return;
       // טלפון החשבון המחובר — משמש גם לטלפון ליצירת קשר וגם לטלפון לקבלת ההעברה (ביט/מזומן)
       const accountPhone = (me.phone || "").trim() || (localStorage.getItem("profile_phone") || "").trim();
+      profileSellerTypeRef.current = me.seller_type === "dealer" ? "dealer" : "private";
       setForm(f => ({
         ...f,
+        seller_type: sellerTypeFromDraft.current
+          ? f.seller_type
+          : (me.seller_type === "dealer" ? "dealer" : "private"),
         seller_name: f.seller_name || localStorage.getItem("bidder_name") || me.full_name || "",
         seller_email: f.seller_email || me.email || "",
         seller_phone: f.seller_phone || accountPhone,
@@ -305,6 +313,12 @@ export default function UploadProduct() {
         image_urls,
       });
       if (res?.seller_email) localStorage.setItem("seller_email", res.seller_email);
+      // סוג המוכר שנבחר נשמר גם בפרופיל — best effort, אינו חוסם ואינו מעכב את הפרסום
+      const chosenSellerType = form.seller_type === "dealer" ? "dealer" : "private";
+      if (chosenSellerType !== profileSellerTypeRef.current) {
+        profileSellerTypeRef.current = chosenSellerType;
+        base44.auth.updateMe({ seller_type: chosenSellerType }).catch(() => {});
+      }
       // מעקב אירועים: פרסום מוצר שהסתיים בהצלחה (ללא נתונים מזהים)
       // המעקב לא יכול להפיל את הפרסום — track אינו מחזיר Promise בכל גרסה
       try { base44.analytics.track({ eventName: "product_listing_submitted" }); } catch {}

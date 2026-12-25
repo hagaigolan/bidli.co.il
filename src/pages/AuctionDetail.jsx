@@ -396,6 +396,8 @@ export default function AuctionDetail() {
             hasMerchantReturnPolicy: {
               "@type": "MerchantReturnPolicy",
               returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+              applicableCountry: "IL",
+              merchantReturnLink: "https://bidli.co.il/terms?tab=returns",
             },
             shippingDetails: {
               "@type": "OfferShippingDetails",
